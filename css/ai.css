@@ -1,0 +1,182 @@
+ /* Dynamic Login Button Styles (Unchanged) */
+ .dynamic-login-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5rem 1.5rem;
+    background-color: #10b981;
+    color: #0d1117;
+    font-weight: 700;
+    border-radius: 9999px;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    position: relative;
+    overflow: hidden;
+    z-index: 10;
+    transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    margin-top: 1rem;
+    gap: 0.5rem;
+}
+
+.dynamic-login-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    background-color: #0d1117;
+    width: 100%;
+    height: 100%;
+    transform: translateX(-100%);
+    transition: transform 0.6s cubic-bezier(0.2, 1, 0.3, 1);
+    z-index: -1;
+    border-radius: 9999px;
+}
+
+.dynamic-login-btn i,
+.dynamic-login-btn span {
+    transition: color 0.5s ease-in-out;
+    transition-delay: 0.1s;
+    color: #0d1117;
+}
+
+/* 6. Mobile Menu Fix for Glass Effect */
+@media (max-width: 768px) {
+    #menu {
+        background: rgba(13, 17, 23, 0.95);
+        backdrop-filter: blur(8px) saturate(150%);
+        -webkit-backdrop-filter: blur(8px) saturate(150%);
+        border: none;
+        transform: translateZ(0);
+        flex-direction: column !important;
+        align-items: flex-start !important;
+    }
+
+    #menu a {
+        padding: 1rem 0;
+        display: block !important;
+        width: 100% !important;
+        text-align: left !important;
+    }
+}
+
+.dynamic-login-btn:hover {
+    transform: scale(1.05);
+    color: white;
+    box-shadow: 0 15px 35px 0 rgba(16, 185, 129, 0.4);
+}
+
+.dynamic-login-btn:hover::before {
+    transform: translateX(0);
+}
+
+.dynamic-login-btn:hover i,
+.dynamic-login-btn:hover span {
+    color: white !important;
+}
+
+/* 4. Navbar Links Underline Hover Effect (New Addition) */
+.nav-link {
+    position: relative;
+    padding-bottom: 5px;
+    /* Thori jagah underline ke liye */
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0px;
+    /* Link ke bilkul neeche */
+    left: 50%;
+    /* Start center se hoga */
+    width: 0;
+    height: 2px;
+    background: #10b981;
+    /* cc-green color */
+    box-shadow: 0 0 5px rgba(16, 185, 129, 0.7);
+    /* Soft green glow */
+    transition: width 0.3s ease-out, left 0.3s ease-out;
+    /* Smooth transition */
+}
+
+.nav-link:hover::after {
+    width: 100%;
+    /* Hover par poora fail jaayega */
+    left: 0;
+    /* Left side se start karega */
+}
+
+/* Active Link State */
+.nav-link.active {
+    color: #10b981 !important;
+    /* Active link text green */
+    /* border-b-2 ki jagah ::after use kiya hai. Agar aap border-b-2 hi chahte hain, toh neeche wala comment rehne dein */
+    border-bottom: 2px solid #10b981;
+}
+
+.nav-link.active::after {
+    content: none;
+    /* Active link par ::after effect disable kar diya hai */
+}
+
+.nav-link {
+    position: relative;
+    padding-bottom: 5px;
+    /* Thori jagah underline ke liye */
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0px;
+    /* Link ke bilkul neeche */
+    left: 50%;
+    /* Start center se hoga */
+    width: 0;
+    height: 2px;
+    background: #10b981;
+    /* cc-green color */
+    box-shadow: 0 0 5px rgba(16, 185, 129, 0.7);
+    /* Soft green glow */
+    transition: width 0.3s ease-out, left 0.3s ease-out;
+    /* Smooth transition */
+    /* Is property se link default active state ka underline chala jaayega */
+}
+
+.nav-link:hover::after {
+    width: 100%;
+    /* Hover par poora fail jaayega */
+    left: 0;
+    /* Left side se start karega */
+}
+
+/* Active Link State */
+.nav-link.active {
+    color: #10b981 !important;
+    /* Active link text green */
+    border-bottom: 2px solid #10b981;
+    /* Default Tailwind/inline style ko override karega agar zaroorat padi */
+}
+
+.nav-link.active::after {
+    content: none;
+    /* Active link par ::after effect disable kar diya hai, taaki default border-b-2 theek lage */
+}
+
+
+body {
+    font-family: 'Poppins', sans-serif;
+    /* Consistent premium font */
+    background-color: #0d1117;
+}
+
+/* 2. Optimized Ultra-Level Background (Copied from Index for consistency) */
+.bg-ultra-premium {
+    background: #0d1117;
+    /* Darkest base */
+    background-image: radial-gradient(circle at top right, rgba(26, 58, 90, 0.4) 0%, transparent 45%),
+        radial-gradient(circle at bottom left, rgba(14, 90, 64, 0.4) 0%, transparent 45%);
+    background-attachment: fixed;
+}
+
+
+
+

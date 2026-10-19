@@ -1,0 +1,479 @@
+   /* 1. Base Styles & Font */
+   body {
+    font-family: 'Poppins', sans-serif;
+    /* Consistent premium font */
+    background-color: #0d1117;
+}
+
+::-webkit-scrollbar {
+    width: 12px;
+}
+
+
+::-webkit-scrollbar-track {
+    background: lightgrey;
+}
+
+
+::-webkit-scrollbar-thumb {
+    background-color: #10B981;
+    border-radius: 6px;
+    border: 3px solid #10B981;
+}
+
+
+::-webkit-scrollbar-thumb:hover {
+    background-color: #10B981;
+}
+
+/* Floating Toggle Button */
+#chatbot-toggle {
+position: fixed;
+bottom: 30px;
+right: 30px;
+width: 60px;
+height: 60px;
+background: linear-gradient(135deg, #10b981, #0c9b6c);
+border-radius: 50%;
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 24px;
+color: #fff;
+border: none;
+cursor: pointer;
+box-shadow: 0 8px 20px rgba(16, 185, 129, 0.4);
+transition: all 0.3s ease, transform 0.5s ease;
+animation: floating 3s ease-in-out infinite;
+z-index: 1000;
+}
+
+#chatbot-toggle:hover {
+transform: scale(1.1);
+background-color: #10B981;
+box-shadow: 0 12px 25px rgba(16, 185, 129, 0.6);
+}
+
+@keyframes floating {
+0% {
+transform: translateY(0);
+}
+50% {
+transform: translateY(-6px);
+}
+100% {
+transform: translateY(0);
+}
+}
+
+/* Chatbot Container (The main box) */
+#chatbot {
+position: fixed;
+bottom: 105px;
+right: 30px;
+width: 350px;
+height: 500px;
+background: #fff;
+border-radius: 12px;
+overflow: hidden;
+box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+display: none;
+flex-direction: column;
+z-index: 999;
+animation: slideUp 0.4s ease;
+}
+
+@keyframes slideUp {
+from {
+opacity: 0;
+transform: translateY(30px);
+}
+to {
+opacity: 1;
+transform: translateY(0);
+}
+}
+
+/* Chatbot Header (Top Bar) */
+#chatbot-header {
+background-color: #fff;
+color: #1a1a1a;
+padding: 0 15px;
+display: flex;
+align-items: center;
+justify-content: space-between;
+border-bottom: 1px solid #eee;
+position: relative;
+box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+height: 55px;
+}
+
+/* 'Text Support' button look (Center) */
+#chatbot-header .center-control {
+background-color: #f1f1f1;
+color: #333;
+padding: 6px 12px;
+border-radius: 20px;
+font-weight: 700;
+font-size: 14px;
+display: flex;
+align-items: center;
+gap: 8px;
+position: absolute;
+left: 50%;
+top: 50%;
+transform: translate(-50%, -50%);
+box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+z-index: 2;
+}
+
+#chatbot-header .center-control i {
+color: #10b981;
+}
+
+/* Right-side controls */
+#chatbot-header .right-controls {
+display: flex;
+align-items: center;
+color: #666;
+font-size: 20px;
+cursor: pointer;
+position: absolute;
+right: 15px;
+top: 50%;
+transform: translateY(-50%);
+z-index: 5;
+}
+
+#chatbot-header .close-btn {
+font-size: 22px;
+color: #999;
+}
+
+/* Messages Area */
+#chatbot-messages {
+flex: 1;
+padding: 15px;
+overflow-y: auto;
+font-size: 15px;
+background-color: #f7f7f7;
+color: #333;
+}
+
+/* Message alignment */
+.message {
+display: flex;
+align-items: flex-start;
+margin-bottom: 15px;
+max-width: 100%;
+}
+
+.message.bot {
+justify-content: flex-start;
+}
+
+.message.user {
+justify-content: flex-end;
+margin-left: auto;
+}
+
+/* Bot's message bubble style */
+.bot-message {
+background-color: #fff;
+color: #333;
+border-radius: 18px 18px 18px 4px;
+padding: 12px 16px;
+max-width: 85%;
+box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+line-height: 1.4;
+font-weight: normal;
+}
+
+/* User's message bubble style */
+.user-message {
+background-color: #fff;
+color: #333;
+border-radius: 18px 18px 4px 18px;
+padding: 12px 16px;
+max-width: 85%;
+box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+line-height: 1.4;
+font-weight: normal;
+}
+
+/* Message badge for bot messages */
+.message.bot .message-badge {
+width: 28px;
+height: 28px;
+border-radius: 50%;
+background-color: #f7f7f7;
+border: 1px solid #ddd;
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 14px;
+margin-right: 8px;
+flex-shrink: 0;
+}
+
+.message.bot .message-badge i {
+color: #333;
+}
+
+/* Input Area (Bottom Bar) */
+#chatbot-input {
+display: flex;
+align-items: center;
+padding: 10px 15px;
+background-color: #fff;
+border-top: 1px solid #eee;
+position: relative;
+box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.05);
+}
+
+/* Input Field Styling */
+#user-input {
+flex: 1;
+padding: 10px 80px 10px 47px;
+margin: 0 5px;
+border: 1px solid #ddd;
+border-radius: 20px;
+font-size: 15px;
+color: #333 !important;
+background-color: #fff;
+transition: border-color 0.3s;
+}
+
+#user-input:focus {
+border-color: #10b981;
+box-shadow: 0 0 5px rgba(16, 185, 129, 0.3);
+}
+
+/* Plus Icon (File Picker Label) */
+.file-picker-label {
+font-family: 'Font Awesome 5 Free';
+font-weight: 900;
+color: #999;
+font-size: 20px;
+position: absolute;
+left: 20px;
+cursor: pointer;
+z-index: 10;
+display: flex;
+align-items: center;
+justify-content: center;
+width: 20px;
+height: 20px;
+}
+
+/* Input Icons (Emoji) */
+#chatbot-input .smile-icon {
+font-family: 'Font Awesome 5 Free';
+font-weight: 900;
+color: #999;
+font-size: 20px;
+position: absolute;
+right: 60px;
+cursor: pointer;
+z-index: 10;
+}
+
+
+/* Send Button Styling */
+#chatbot-input button {
+background-color: #10b981;
+color: white;
+border: none;
+padding: 8px;
+width: 40px;
+height: 40px;
+border-radius: 50%;
+display: flex;
+align-items: center;
+justify-content: center;
+cursor: pointer;
+font-weight: 600;
+transition: background-color 0.3s, transform 0.1s;
+position: absolute;
+right: 15px;
+box-shadow: 0 4px 8px rgba(16, 185, 129, 0.3);
+}
+
+#chatbot-input button:hover {
+background-color: #0c9b6c;
+transform: scale(1.05);
+}
+
+#chatbot-input button i {
+font-size: 18px;
+}
+
+/* Footer Text */
+#chatbot-footer {
+font-size: 11px;
+color: #777;
+text-align: center;
+padding: 5px 0;
+border-top: 1px solid #eee;
+}
+
+
+/* 2. Optimized Ultra-Level Background (Consistent) */
+.bg-ultra-premium {
+    background: #0d1117;
+    /* Darkest base */
+    background-image: radial-gradient(circle at top right, rgba(26, 58, 90, 0.4) 0%, transparent 45%),
+        radial-gradient(circle at bottom left, rgba(14, 90, 64, 0.4) 0%, transparent 45%);
+    background-attachment: fixed;
+}
+
+/* 3. CORE GLASSMORHPISM EFFECT (Optimised for performance) */
+.glass-card {
+    backdrop-filter: blur(10px) saturate(160%);
+    -webkit-backdrop-filter: blur(10px) saturate(160%);
+    background: rgba(255, 255, 255, 0.05);
+    /* Lower opacity */
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 4px 16px 0 rgba(0, 0, 0, 0.4);
+
+    will-change: transform, box-shadow;
+    transition: all 0.3s ease-in-out;
+    /* Smooth transitions added for better hover feel */
+}
+
+
+/* 4. Navbar Links Underline Hover Effect */
+.nav-link {
+    position: relative;
+    padding-bottom: 5px;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0px;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background: #10b981;
+    box-shadow: 0 0 5px rgba(16, 185, 129, 0.7);
+    transition: width 0.3s ease-out, left 0.3s ease-out;
+}
+
+.nav-link:hover::after {
+    width: 100%;
+    left: 0;
+}
+
+/* Active Link State */
+.nav-link.active {
+    color: #10b981 !important;
+    border-bottom: 2px solid #10b981;
+}
+
+.nav-link.active::after {
+    content: none;
+}
+
+/* Load Google Poppins Font */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap');
+
+/* 4. Glass Card Hover Effect */
+.glass-card:hover {
+    background: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 15px 35px 0 rgba(0, 0, 0, 0.6);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* 5. Hero Section Update */
+.about-hero-bg {
+    background: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.9)), url('https://images.unsplash.com/photo-1576091160399-112dec8d17cc?fit=crop&w=1600&q=80');
+    background-size: cover;
+    background-position: center;
+}
+
+/* 6. Mobile Menu Fix for Glass Effect */
+@media (max-width: 768px) {
+    #menu {
+        background: rgba(13, 17, 23, 0.95);
+        backdrop-filter: blur(8px) saturate(150%);
+        -webkit-backdrop-filter: blur(8px) saturate(150%);
+        border: none;
+        transform: translateZ(0);
+        flex-direction: column !important;
+        align-items: flex-start !important;
+    }
+
+    #menu a {
+        padding: 1rem 0;
+        display: block !important;
+        width: 100% !important;
+        text-align: left !important;
+    }
+}
+
+/* Dynamic Login Button Styles (Unchanged) */
+.dynamic-login-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5rem 1.5rem;
+    background-color: #10b981;
+    color: #0d1117;
+    font-weight: 700;
+    border-radius: 9999px;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    position: relative;
+    overflow: hidden;
+    z-index: 10;
+    transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    margin-top: 1rem;
+    gap: 0.5rem;
+}
+
+.dynamic-login-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    background-color: #0d1117;
+    width: 100%;
+    height: 100%;
+    transform: translateX(-100%);
+    transition: transform 0.6s cubic-bezier(0.2, 1, 0.3, 1);
+    z-index: -1;
+    border-radius: 9999px;
+}
+
+.dynamic-login-btn i,
+.dynamic-login-btn span {
+    transition: color 0.5s ease-in-out;
+    transition-delay: 0.1s;
+    color: #0d1117;
+}
+
+.dynamic-login-btn:hover {
+    transform: scale(1.05);
+    color: white;
+    box-shadow: 0 15px 35px 0 rgba(16, 185, 129, 0.4);
+}
+
+.dynamic-login-btn:hover::before {
+    transform: translateX(0);
+}
+
+.dynamic-login-btn:hover i,
+.dynamic-login-btn:hover span {
+    color: white !important;
+}
+
+/* Custom timeline style for mobile visibility */
+@media (max-width: 767px) {
+    .left-timeline, .right-timeline {
+        justify-content: flex-start !important;
+    }
+    .left-timeline > div:nth-child(1), .right-timeline > div:nth-child(1) {
+        display: none !important;
+    }
+}
